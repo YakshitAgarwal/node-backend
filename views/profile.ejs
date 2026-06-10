@@ -1,0 +1,8 @@
+<div>
+<% if (user) { %>
+  <p>Welcome, <%= user.username %>!</p>
+  <button><a href="/profile/update">Update profile</a></button>
+<% } else { %>
+  <p>Please sign in.</p>
+<% } %>
+</div>

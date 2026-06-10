@@ -1,0 +1,24 @@
+<header>
+  <ul>
+    <li><a href="/">Home</a></li>
+    <li><a href="/about">About</a></li>
+
+    <% if (user) { %>
+
+      <% if (user.username === "admin") { %>
+        <li><a href="/admin">Admin</a></li>
+      <% } else { %>
+        <li><a href="/profile">Profile</a></li>
+        <li><a href="/cart">Cart</a></li>
+      <% } %>
+
+      <li><a href="/logout">Logout</a></li>
+
+    <% } else { %>
+
+      <li><a href="/signup">Sign Up</a></li>
+      <li><a href="/signin">Sign In</a></li>
+
+    <% } %>
+  </ul>
+</header>

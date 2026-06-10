@@ -1,0 +1,21 @@
+<div>
+    <h1>Cart</h1>
+    <div>
+        <% if (!user) { %>
+            <p>Sign in to view your cart</p>
+        <% } else if (user.cart.length === 0) { %>
+            <p>Your cart is empty</p>
+        <% } else { %>
+            <ul>
+                <% user.cart.forEach(item => { %>
+                    <% if (item.productId) { %>
+                        <li>
+                            <span><%= item.productId.name %></span>
+                            <span>Quantity: <%= item.quantity %></span>
+                        </li>
+                    <% } %>
+                <% }) %>
+            </ul>
+        <% } %>
+    </div>
+</div>

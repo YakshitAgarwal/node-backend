@@ -1,0 +1,17 @@
+<div>
+  <h1>Fill the product details</h1>
+  <form action="/admin/product" method="POST" enctype="multipart/form-data">
+    <input type="text" name="name" placeholder="Product Name" required />
+    <textarea name="description" placeholder="Description" required></textarea>
+    <input type="number" name="price" placeholder="Price" required />
+    <input type="number" name="quantity" placeholder="Quantity" required />
+    <input type="file" name="image" accept="image/*" required />
+    <select name="type" required>
+      <option value="">Select Type</option>
+      <option value="Electronics">Electronics</option>
+      <option value="Clothing">Clothing</option>
+      <option value="Shoes">Shoes</option>
+    </select>
+    <button type="submit">Add Product</button>
+  </form>
+</div>

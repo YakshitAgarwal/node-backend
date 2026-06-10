@@ -1,0 +1,23 @@
+<div>
+  <h1>Update a product</h1>
+  <form action="/admin/update" method="POST" enctype="multipart/form-data">
+    <input
+      type="text"
+      name="productName"
+      placeholder="Product to update"
+      required
+    />
+    <input type="text" name="name" placeholder="New Name" />
+    <input type="text" name="description" placeholder="New Description" />
+    <input type="number" name="price" placeholder="New Price" />
+    <input type="number" name="quantity" placeholder="New Quantity" />
+    <input type="file" name="image" accept="image/*" />
+    <select name="type">
+      <option value="">Select Type</option>
+      <option value="Electronics">Electronics</option>
+      <option value="Clothing">Clothing</option>
+      <option value="Shoes">Shoes</option>
+    </select>
+    <button type="submit">Update Product</button>
+  </form>
+</div>

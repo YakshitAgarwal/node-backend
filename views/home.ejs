@@ -1,0 +1,116 @@
+<div>
+  <h1>Welcome to the Home Page</h1>
+  <p>Hello, <%= user ? user.username : 'Guest' %>!</p>
+  <div>
+    <h2>All Products</h2>
+    <div>
+      <button onclick="document.getElementById('filterDialog').showModal()">
+        Filter Products
+      </button>
+
+      <a href="/"><button>Clear filter</button></a>
+
+      <dialog id="filterDialog">
+        <form action="/products/filter" method="GET">
+
+          <h3>Filter by Type</h3>
+
+          <label>
+            <input type="checkbox" name="type" value="Electronics">
+            Electronics
+          </label>
+          <br>
+
+          <label>
+            <input type="checkbox" name="type" value="Clothing">
+            Clothing
+          </label>
+          <br>
+
+          <label>
+            <input type="checkbox" name="type" value="Shoes">
+            Shoes
+          </label>
+
+          <hr>
+
+          <h3>Filter by Price</h3>
+
+          <label>
+            <input type="checkbox" name="price" value="0-1000">
+            Below ₹1000
+          </label>
+          <br>
+
+          <label>
+            <input type="checkbox" name="price" value="1000-5000">
+            ₹1000 - ₹5000
+          </label>
+          <br>
+
+          <label>
+            <input type="checkbox" name="price" value="5000-10000">
+            ₹5000 - ₹10000
+          </label>
+          <br>
+
+          <label>
+            <input type="checkbox" name="price" value="10000+">
+            Above ₹10000
+          </label>
+
+          <br><br>
+
+          <button type="submit">
+            Apply Filters
+          </button>
+
+          <button
+            type="button"
+            onclick="document.getElementById('filterDialog').close()"
+          >
+            Cancel
+          </button>
+
+        </form>
+      </dialog>
+    </div>
+    <% products.forEach(product => { %>
+  <a href="/product/<%= product._id %>">
+    <div>
+      <img
+        src="<%= product.imageUrl %>"
+        alt="<%= product.name %>"
+        width="200"
+      />
+
+      <h2><%= product.name %></h2>
+      <p><%= product.description %></p>
+      <p>₹<%= product.price %></p>
+      <p>Quantity: <%= product.quantity %></p>
+
+      
+    </div>
+  </a>
+  <% if (user) { %>
+  <form action="/cart" method="POST">
+    <input
+      type="hidden"
+      name="productId"
+      value="<%= product._id %>"
+    />
+
+    <input
+      type="hidden"
+      name="quantity"
+      value="1"
+    />
+
+    <button type="submit">
+      Add to cart
+    </button>
+  </form>
+<% } %>
+<% }) %>
+  </div>
+</div>
